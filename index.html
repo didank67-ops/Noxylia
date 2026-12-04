@@ -795,8 +795,80 @@
             }
         });
     </script>
-    <!-- Widget Chat Parisse - NOXYLIA -->
+<!-- BLOC HAUT + BULLE COIN + FENÊTRE PARISSE - NOXYLIA -->
 <style>
+  #parisse-hero-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1120px;
+    margin: 20px auto;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, rgba(245, 200, 76, 0.14), rgba(24, 24, 29, 0.95));
+    border: 1px solid rgba(245, 200, 76, 0.45);
+    border-radius: 16px;
+    color: #f4f4f5;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .parisse-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 740px;
+  }
+
+  .parisse-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f5c84c, #d49b27);
+    color: #0b0b0c;
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .parisse-hero-title {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #f5c84c;
+  }
+
+  .parisse-hero-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #e4e4e7;
+  }
+
+  #parisse-hero-cta {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f5c84c, #d49b27);
+    color: #0b0b0c;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #parisse-hero-cta:hover,
+  #parisse-hero-cta:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(212, 155, 39, 0.35);
+    outline: none;
+  }
+
   #parisse-launcher {
     position: fixed;
     bottom: 22px;
@@ -806,27 +878,31 @@
     align-items: center;
     gap: 10px;
     padding: 12px 18px;
+    border: 1px solid rgba(255, 223, 128, 0.45);
     border-radius: 999px;
-    background: linear-gradient(135deg, #d4af37 0%, #aa8220 100%);
+    background: linear-gradient(135deg, #f5c84c, #d49b27);
     color: #0b0b0c;
     font-family: system-ui, -apple-system, sans-serif;
-    font-weight: 700;
     font-size: 14px;
-    border: 1px solid rgba(255, 223, 128, 0.55);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  #parisse-launcher:hover {
+
+  #parisse-launcher:hover,
+  #parisse-launcher:focus-visible {
     transform: translateY(-2px);
-    box-shadow: 0 14px 32px rgba(212, 175, 55, 0.28);
+    box-shadow: 0 14px 32px rgba(212, 155, 39, 0.35);
+    outline: none;
   }
+
   #parisse-dot {
     width: 9px;
     height: 9px;
     border-radius: 50%;
     background: #14532d;
-    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.65);
+    box-shadow: 0 0 0 2px rgba(212, 155, 39, 0.35);
   }
 
   #parisse-panel {
@@ -834,18 +910,19 @@
     bottom: 86px;
     right: 22px;
     z-index: 9999;
-    width: min(370px, calc(100vw - 32px));
-    height: min(520px, calc(100vh - 115px));
     display: none;
     flex-direction: column;
+    width: min(370px, calc(100vw - 32px));
+    height: min(500px, calc(100vh - 120px));
+    background: #111114;
+    color: #f4f4f5;
+    border: 1px solid rgba(245, 200, 76, 0.3);
     border-radius: 16px;
     overflow: hidden;
-    background: #0d0e11;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
     font-family: system-ui, -apple-system, sans-serif;
-    color: #f4f4f5;
   }
+
   #parisse-panel.open {
     display: flex;
   }
@@ -855,204 +932,231 @@
     align-items: center;
     justify-content: space-between;
     padding: 14px 16px;
-    background: #14151a;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    background: #18181d;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
+
   #parisse-title {
-    margin: 0;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
-    color: #f5d061;
+    color: #f5c84c;
   }
-  #parisse-subtitle {
-    margin: 2px 0 0;
-    font-size: 11.5px;
-    color: #a1a1aa;
-  }
+
   #parisse-close {
     background: transparent;
     border: none;
-    color: #d4d4d8;
-    font-size: 20px;
-    line-height: 1;
+    color: #a1a1aa;
+    font-size: 18px;
     cursor: pointer;
-    padding: 4px 8px;
-  }
-  #parisse-close:hover {
-    color: #f5d061;
+    line-height: 1;
   }
 
   #parisse-messages {
     flex: 1;
-    overflow-y: auto;
     padding: 14px;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
+
   .parisse-msg {
     max-width: 85%;
-    padding: 10px 13px;
+    padding: 10px 12px;
     border-radius: 12px;
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.45;
     white-space: pre-wrap;
-    word-break: break-word;
   }
-  .parisse-msg.assistant {
+
+  .parisse-msg.bot {
     align-self: flex-start;
-    background: #181a20;
-    border: 1px solid rgba(212, 175, 55, 0.2);
+    background: #1e1e24;
     color: #f4f4f5;
   }
+
   .parisse-msg.user {
     align-self: flex-end;
-    background: #d4af37;
+    background: #f5c84c;
     color: #0b0b0c;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   #parisse-form {
     display: flex;
     gap: 8px;
-    padding: 10px 12px;
-    background: #14151a;
-    border-top: 1px solid rgba(212, 175, 55, 0.22);
+    padding: 12px;
+    background: #18181d;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
+
   #parisse-input {
     flex: 1;
     padding: 10px 12px;
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.14);
-    background: #0b0b0c;
+    background: #0e0e11;
     color: #ffffff;
-    font-size: 13.5px;
-    outline: none;
+    font-size: 13px;
   }
-  #parisse-input:focus {
-    border-color: #d4af37;
-  }
-  #parisse-send {
-    padding: 0 15px;
+
+  #parisse-submit {
+    padding: 10px 14px;
     border-radius: 10px;
     border: none;
-    background: #d4af37;
+    background: #f5c84c;
     color: #0b0b0c;
     font-weight: 700;
-    font-size: 13.5px;
+    font-size: 13px;
     cursor: pointer;
   }
-  #parisse-send:disabled {
-    opacity: 0.5;
+
+  #parisse-submit:disabled {
+    opacity: 0.6;
     cursor: not-allowed;
   }
 </style>
 
-<button id="parisse-launcher" type="button" aria-label="Discuter avec Parisse">
-  <span id="parisse-dot"></span>
+<!-- Bloc visible en haut de page -->
+<div id="parisse-hero-banner" role="region" aria-label="Assistante virtuelle Parisse">
+  <div class="parisse-hero-left">
+    <div class="parisse-hero-badge" aria-hidden="true">IA</div>
+    <div>
+      <p class="parisse-hero-title">Parisse · Assistante 7j/7 et 24h/24 en ligne</p>
+      <p class="parisse-hero-desc">
+        Une question, un projet ou une inquiétude sur nos services, API, webhooks, IA ou devis ? Parisse vous oriente immédiatement 24h/24.
+      </p>
+    </div>
+  </div>
+  <button id="parisse-hero-cta" type="button" aria-controls="parisse-panel">
+    Discuter avec Parisse
+  </button>
+</div>
+
+<!-- Bulle flottante dans le coin -->
+<button id="parisse-launcher" type="button" aria-expanded="false" aria-controls="parisse-panel">
+  <span id="parisse-dot" aria-hidden="true"></span>
   <span>Parisse · NOXYLIA</span>
 </button>
 
+<!-- Fenêtre de discussion -->
 <section id="parisse-panel" aria-label="Chat avec Parisse">
   <div id="parisse-header">
-    <div>
-      <h3 id="parisse-title">Parisse</h3>
-      <p id="parisse-subtitle">Assistante NOXYLIA · 24/7</p>
-    </div>
-    <button id="parisse-close" type="button" aria-label="Fermer le chat">&times;</button>
+    <span id="parisse-title">Parisse — Assistante NOXYLIA</span>
+    <button id="parisse-close" type="button" aria-label="Fermer le chat">×</button>
   </div>
-
-  <div id="parisse-messages"></div>
-
+  <div id="parisse-messages">
+    <div class="parisse-msg bot">Bonjour ! Je suis Parisse, l'assistante virtuelle officielle de NOXYLIA. Comment puis-je vous orienter aujourd'hui ?</div>
+  </div>
   <form id="parisse-form">
-    <input
-      id="parisse-input"
-      type="text"
-      placeholder="Posez votre question à Parisse..."
-      autocomplete="off"
-      required
-    />
-    <button id="parisse-send" type="submit">Envoyer</button>
+    <input id="parisse-input" type="text" placeholder="Posez votre question à Parisse..." required autocomplete="off" />
+    <button id="parisse-submit" type="submit">Envoyer</button>
   </form>
 </section>
 
 <script>
   (function () {
-    const launcher = document.getElementById('parisse-launcher');
-    const panel = document.getElementById('parisse-panel');
-    const closeBtn = document.getElementById('parisse-close');
-    const form = document.getElementById('parisse-form');
-    const input = document.getElementById('parisse-input');
-    const sendBtn = document.getElementById('parisse-send');
-    const messagesEl = document.getElementById('parisse-messages');
+    const PARISSE_ENDPOINT = "/api/parisse";
 
-    const welcomeText =
-      "Bonjour ! Je suis Parisse, l'assistante virtuelle d'accueil et de qualification de NOXYLIA. Comment puis-je vous orienter aujourd'hui ?";
+    const NOXYLIA_SYSTEM_PROMPT = `
+Tu es Parisse, l'assistante virtuelle officielle d'accueil et de qualification de NOXYLIA ("The Future, Engineered."), studio numérique et agence d'ingénierie fondée par Rodriguez Didane Kueté à Kinshasa (RDC).
+Pôles d'expertise : Applications mobiles, Chatbots & systèmes RAG, API REST & Webhooks / Intégrations FinTech & paiement, Solutions Machine Learning, Infrastructure IT & réseaux, Sites web haute performance.
+Consultation & tarification : Prise de contact initiale gratuite ; consultation technique humaine assurée par Rodriguez (en présentiel à Kinshasa ou à distance sur WhatsApp). Diagnostic technique complet et devis sur mesure à partir de 19,99 $ (déductible si le projet démarre).
+Moyens de paiement : Mobile Money (M-Pesa, Airtel Money, Orange Money), virement bancaire, espèces (selon modalités convenues lors du cadrage).
+Coordonnées officielles : WhatsApp / Téléphone +243 893 364 219, email noxyliabot@gmail.com.
+Consignes : Réponds en français clair, structuré et concis. N'invente jamais de prix définitif, de délai garanti ou de promesse technique non mentionnée. Invite les prospects intéressés à partager Nom, Ville/Pays, Besoin en quelques mots et WhatsApp ou Email.
+`.trim();
 
-    const history = [{ role: 'assistant', content: welcomeText }];
+    const heroBtn = document.getElementById("parisse-hero-cta");
+    const launcher = document.getElementById("parisse-launcher");
+    const panel = document.getElementById("parisse-panel");
+    const closeBtn = document.getElementById("parisse-close");
+    const messagesEl = document.getElementById("parisse-messages");
+    const formEl = document.getElementById("parisse-form");
+    const inputEl = document.getElementById("parisse-input");
+    const submitBtn = document.getElementById("parisse-submit");
 
-    function appendMessage(role, text) {
-      const bubble = document.createElement('div');
-      bubble.className = `parisse-msg ${role}`;
-      bubble.textContent = text;
-      messagesEl.appendChild(bubble);
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-      return bubble;
+    if (!launcher || !panel || !formEl || !inputEl || !submitBtn) return;
+
+    const history = [];
+
+    function togglePanel(forceOpen) {
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !panel.classList.contains("open");
+      panel.classList.toggle("open", shouldOpen);
+      launcher.setAttribute("aria-expanded", String(shouldOpen));
+      if (shouldOpen) inputEl.focus();
     }
 
-    appendMessage('assistant', welcomeText);
+    function appendMessage(text, role) {
+      const div = document.createElement("div");
+      div.className = "parisse-msg " + role;
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
 
-    launcher.addEventListener('click', () => {
-      panel.classList.toggle('open');
-      if (panel.classList.contains('open')) {
-        input.focus();
-      }
+    if (heroBtn) {
+      heroBtn.addEventListener("click", function () {
+        togglePanel(true);
+      });
+    }
+
+    launcher.addEventListener("click", function () {
+      togglePanel();
     });
 
-    closeBtn.addEventListener('click', () => {
-      panel.classList.remove('open');
+    closeBtn.addEventListener("click", function () {
+      togglePanel(false);
     });
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
+    formEl.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const text = inputEl.value.trim();
       if (!text) return;
 
-      history.push({ role: 'user', content: text });
-      appendMessage('user', text);
-      input.value = '';
-      input.disabled = true;
-      sendBtn.disabled = true;
-
-      const typingBubble = appendMessage('assistant', 'Parisse rédige une réponse...');
+      appendMessage(text, "user");
+      history.push({ role: "user", text: text });
+      inputEl.value = "";
+      submitBtn.disabled = true;
+      const originalLabel = submitBtn.textContent;
+      submitBtn.textContent = "...";
 
       try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: history })
+        const res = await fetch(PARISSE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            history: history,
+            systemPrompt: NOXYLIA_SYSTEM_PROMPT
+          })
         });
 
-        const data = await res.json();
         if (!res.ok) {
-          throw new Error(data.error || 'Erreur de communication avec le serveur');
+          throw new Error("HTTP " + res.status);
         }
 
-        typingBubble.textContent = data.reply;
-        history.push({ role: 'assistant', content: data.reply });
+        const data = await res.json();
+        const reply = data.reply || data.answer || data.message || "Je n'ai pas pu formuler de réponse pour le moment.";
+        history.push({ role: "assistant", text: reply });
+        appendMessage(reply, "bot");
       } catch (err) {
-        typingBubble.textContent =
-          "Désolée, une erreur est survenue. Vous pouvez contacter Rodriguez directement sur WhatsApp au +243 893 364 219 ou à noxyliabot@gmail.com.";
+        appendMessage(
+          "Désolée, une erreur est survenue. Vous pouvez contacter Rodriguez directement sur WhatsApp au +243 893 364 219 ou à noxyliabot@gmail.com.",
+          "bot"
+        );
       } finally {
-        input.disabled = false;
-        sendBtn.disabled = false;
-        input.focus();
-        messagesEl.scrollTop = messagesEl.scrollHeight;
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+        inputEl.focus();
       }
     });
   })();
 </script>
 
+  
+
 </body>
 </html>
-```
+
