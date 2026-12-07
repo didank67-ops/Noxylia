@@ -181,19 +181,42 @@
 
                 <!-- Colonne Grand Visuel Logo Officiel NOXYLIA (21883.png) -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full max-w-sm sm:max-w-md">
-                        <!-- Cercle lumineux doré derrière le logo -->
-                        <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-nox-gold/30 via-nox-goldLight/10 to-transparent blur-2xl"></div>
-                        <div class="relative rounded-3xl bg-nox-black border border-nox-gold/40 p-4 sm:p-5 gold-halo">
-                            <img 
-                                src="21883.png" 
-                                alt="Emblème Officiel NOXYLIA — The Future, Engineered." 
-                                class="w-full h-auto rounded-2xl object-contain mx-auto"
-                                onerror="this.onerror=null;this.src='https://placehold.co/500x500/070709/D4AF37?text=NOXYLIA+THE+FUTURE,+ENGINEERED.';"
-                            >
-                        </div>
-                    </div>
-                </div>
+                    <!-- REMPLACE L'ENCART NOIR CENTRAL PAR CECI -->
+<div class="hero-assistant-card" style="
+  max-width: 600px;
+  margin: 2rem auto;
+  background: linear-gradient(145deg, #161618, #0e0e10);
+  border: 1px solid #d4af37;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+">
+  <div style="font-size: 2.5rem; margin-bottom: 8px;">🤖</div>
+  <h2 style="color: #ffffff; font-size: 1.5rem; font-weight: 700; margin: 0 0 8px 0;">
+    Parisse — Votre Assistant IA Noxylia
+  </h2>
+  <p style="color: #a1a1aa; font-size: 0.95rem; margin-bottom: 16px;">
+    Posez vos questions sur nos services IA, API Fintech, tarifs ou disponibilités.
+  </p>
+  
+  <!-- Bouton qui ouvre directement la fenêtre de chat existante ou lance la discussion -->
+  <button onclick="document.getElementById('parisse-chat-window').style.display='flex'" style="
+    background-color: #eab308;
+    color: #000000;
+    font-weight: 700;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 320px;
+  ">
+    💬 Démarrer la discussion maintenant
+  </button>
+</div>
+
 
             </div>
         </div>
